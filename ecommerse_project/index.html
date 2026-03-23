@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="./image.png" />
+    <script src="./script.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body>
+
+    <!-- NavBar start-->
+    <nav class="bg-white border-gray-200 py-2.5 dark:bg-gray-900">
+        <div class="flex flex-wrap items-center justify-between max-w-screen-xl px-4 mx-auto">
+
+            <!-- Logo -->
+            <a href="#" class="flex items-center">
+                <img src="./image.png" class="h-12">
+            </a>
+
+            <!-- Right side -->
+            <div class="flex items-center lg:order-2">
+
+                <!-- Modal Button -->
+                <button class="bg-blue-700 text-white rounded-md px-4 py-2 hover:bg-blue-800 transition"
+                    onclick="openModal('modelConfirm')">
+                    Login
+                </button>
+
+                <!-- Mobile menu button -->
+                <button
+                    class="inline-flex items-center p-2 ml-3 text-sm text-gray-500 rounded-lg lg:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600"
+                    type="button">
+                    <span class="sr-only">Open main menu</span>
+
+                    <!-- Hamburger -->
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M3 5h14M3 10h14M3 15h14" clip-rule="evenodd"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Menu -->
+            <div class="items-center justify-between w-full lg:flex lg:w-auto lg:order-1">
+                <ul class="flex flex-col mt-4 font-medium lg:flex-row lg:space-x-8 lg:mt-0">
+
+                    <li>
+                        <a href="#"
+                            class="block py-2 pl-3 pr-4 text-white bg-purple-700 rounded lg:bg-transparent lg:text-purple-700 lg:p-0">
+                            Home
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#" class="block py-2 pl-3 pr-4 text-gray-700 hover:text-purple-700 lg:p-0">
+                            Company
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#" class="block py-2 pl-3 pr-4 text-gray-700 hover:text-purple-700 lg:p-0">
+                            Marketplace
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#" class="block py-2 pl-3 pr-4 text-gray-700 hover:text-purple-700 lg:p-0">
+                            Features
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#" class="block py-2 pl-3 pr-4 text-gray-700 hover:text-purple-700 lg:p-0">
+                            Team
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#" class="block py-2 pl-3 pr-4 text-gray-700 hover:text-purple-700 lg:p-0">
+                            Contact
+                        </a>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Modal -->
+    <div id="modelConfirm"
+        class="fixed hidden z-50 inset-0 bg-gray-900 bg-opacity-60 overflow-y-auto h-full w-full px-4">
+
+        <div class="relative top-40 mx-auto shadow-xl rounded-md bg-white max-w-md">
+
+            <!-- Close button -->
+            <div class="flex justify-end p-2">
+                <button onclick="closeModal('modelConfirm')" type="button"
+                    class="text-gray-400 hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm p-1.5">
+                    ✕
+                </button>
+            </div>
+
+            <!-- Content -->
+            <div class="p-6 pt-0 text-center">
+
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Scripts login button in Navbar -->
+    <script>
+        function openModal(id) {
+            document.getElementById(id).classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape") {
+                closeModal("modelConfirm");
+            }
+        });
+    </script>
+
+    <script src="https://unpkg.com/flowbite@1.4.1/dist/flowbite.js"></script>
+   <div class="product_container grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 p-4"></div>
+
+</body>
+
+</html>
